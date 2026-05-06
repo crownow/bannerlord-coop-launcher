@@ -1,0 +1,15 @@
+.DS_Store
+__pycache__/
+*.pyc
+
+build/
+dist/
+dist-windows/
+bundle/
+windows-build/
+
+launcher/launcher_state.json
+server/data/world-state.json
+server/data/*.bak
+
+module/PersistentWorldMVP/ModuleData/persistent-world-config.local.json

@@ -1,0 +1,10 @@
+{
+  "serverBaseUrl": "http://127.0.0.1:8787",
+  "playerKey": "player1-local-key",
+  "displayName": "Player1",
+  "lordName": "Avar Lord",
+  "clanName": "House Avar",
+  "culture": "empire",
+  "companyName": "CompanyA",
+  "playerRole": "marshal"
+}

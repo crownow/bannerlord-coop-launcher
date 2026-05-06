@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PersistentWorldState",
+  "type": "object",
+  "required": [
+    "worldId",
+    "tick",
+    "timeOfDay",
+    "season",
+    "players",
+    "parties",
+    "settlements"
+  ],
+  "properties": {
+    "worldId": {
+      "type": "string"
+    },
+    "tick": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "timeOfDay": {
+      "type": "string",
+      "enum": ["dawn", "day", "dusk", "night"]
+    },
+    "season": {
+      "type": "string",
+      "enum": ["spring", "summer", "autumn", "winter"]
+    },
+    "players": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["playerId", "displayName", "gold", "renown", "partyId"],
+        "properties": {
+          "playerId": { "type": "string" },
+          "displayName": { "type": "string" },
+          "gold": { "type": "integer", "minimum": 0 },
+          "renown": { "type": "integer", "minimum": 0 },
+          "partyId": { "type": "string" },
+          "currentSettlementId": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "parties": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["partyId", "ownerPlayerId", "locationNodeId", "troopCount", "status"],
+        "properties": {
+          "partyId": { "type": "string" },
+          "ownerPlayerId": { "type": "string" },
+          "locationNodeId": { "type": "string" },
+          "troopCount": { "type": "integer", "minimum": 0 },
+          "status": { "type": "string", "enum": ["idle", "moving", "in_settlement"] }
+        }
+      }
+    },
+    "settlements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["settlementId", "name", "type", "ownerFactionId", "prosperity", "security", "food", "garrison"],
+        "properties": {
+          "settlementId": { "type": "string" },
+          "name": { "type": "string" },
+          "type": { "type": "string", "enum": ["town", "castle", "village"] },
+          "ownerFactionId": { "type": "string" },
+          "prosperity": { "type": "integer" },
+          "security": { "type": "integer" },
+          "food": { "type": "integer" },
+          "garrison": { "type": "integer" }
+        }
+      }
+    }
+  }
+}
+
